@@ -48,28 +48,34 @@ Open the site and press **Guided tour** (or follow this by hand).
 - A remote must fetch its own data from its own origin (`new URL(import.meta.url).origin`), because a bare `/products.json` would hit the shell's server.
 - The Vite federation plugin registers remotes under a namespaced internal name, so overriding one at runtime means looking up the real registration (see `findRegistered` in `loader.ts`).
 
-## Deploy for free on Vercel (Hobby plan)
+## Deployment (Vercel Hobby, free, from GitHub)
 
-Everything is static, so there are no functions, databases or paid features. Deploy the **remotes first**, because the shell needs their URLs at build time.
+Everything is static, so there are no functions, databases or paid features.
+
+**Production is built from this GitHub repository, never from local files.** Three Vercel projects watch the same repo, each with its own Root Directory:
+
+| Vercel project | Root Directory | Live URL |
+| --- | --- | --- |
+| `kettlework` (shell) | `apps/shell` | https://kettlework.vercel.app |
+| `kettlework-products` | `apps/products` | https://kettlework-products.vercel.app |
+| `kettlework-cart` | `apps/cart` | https://kettlework-cart.vercel.app |
+
+To release: **commit and `git push` to `main`**. Each project has an Ignore Command (`git diff --quiet HEAD^ HEAD ./`), so only the app whose folder changed is rebuilt and redeployed. A Cart change does not redeploy the shell, which is the independent-deploy story.
+
+The shell reads the remotes' URLs from the Vercel env vars `VITE_PRODUCTS_URL` and `VITE_CART_URL` (set on the `kettlework` project). Don't run `vercel deploy` from a laptop: that uploads local files and bypasses GitHub.
+
+Setting this up from scratch:
 
 ```bash
-npm i -g vercel         # or use npx vercel
-vercel login            # one time, opens the browser
-
-# 1. remotes (each becomes its own Vercel project)
-cd apps/products && vercel deploy --prod && cd ../..
-cd apps/cart     && vercel deploy --prod && cd ../..
-
-# 2. shell: tell it where the remotes live, then deploy
-cd apps/shell
-vercel env add VITE_PRODUCTS_URL production   # e.g. https://kettlework-products.vercel.app
-vercel env add VITE_CART_URL production       # e.g. https://kettlework-cart.vercel.app
-vercel deploy --prod
+vercel login && gh auth login                 # one time each
+# create three projects, connect each to the repo, then set its root directory:
+vercel git connect https://github.com/<you>/<repo>          # run inside each apps/* folder
+vercel project update <name> --root-directory apps/<app> --git-branch main \
+  --ignore-command "git diff --quiet HEAD^ HEAD ./"
+# shell only:
+vercel env add VITE_PRODUCTS_URL production
+vercel env add VITE_CART_URL production
 ```
-
-Each app is self-contained (its own `package.json` and `vercel.json`), so it deploys on its own. That is the point of the architecture.
-
-To redeploy one app, run `vercel deploy --prod` inside that app's folder. The shell does not need redeploying when a remote changes.
 
 ## Scripts
 
