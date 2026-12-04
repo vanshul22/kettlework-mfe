@@ -1,0 +1,211 @@
+/*
+ * CSS Modules: every class name is rewritten to a unique hash at build time,
+ * so nothing here can leak into the shell or the Cart app (and vice versa).
+ * Colors come from the shell's design tokens, with fallbacks for standalone mode.
+ */
+.root {
+  --ink: var(--mfe-ink, #15171c);
+  --muted: var(--mfe-muted, #5e6472);
+  --line: var(--mfe-line, #e2e4e9);
+  --surface: var(--mfe-surface, #ffffff);
+  font-family: inherit;
+  color: var(--ink);
+  background: var(--surface);
+  border-radius: 20px;
+  padding: 28px;
+  box-shadow: 0 1px 0 rgba(21, 23, 28, 0.04), 0 12px 32px -18px rgba(21, 23, 28, 0.25);
+}
+
+.head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+
+.title {
+  margin: 0;
+  font-size: 30px;
+  line-height: 1.05;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-variation-settings: 'wdth' 92;
+}
+
+.sub {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(208px, 1fr));
+  gap: 18px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.art {
+  aspect-ratio: 1 / 0.82;
+  border-radius: 14px;
+  padding: 14px 22px;
+  display: grid;
+  place-items: center;
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.card:hover .art {
+  transform: translateY(-3px);
+}
+
+.body {
+  flex: 1;
+}
+
+.name {
+  margin: 0 0 3px;
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.note {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.price {
+  font-size: 18px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.add {
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+  background: var(--ink);
+  border: 0;
+  border-radius: 999px;
+  padding: 9px 16px;
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.2s ease;
+}
+
+.add:hover {
+  background: #2c3039;
+}
+
+.add:active {
+  transform: scale(0.96);
+}
+
+.add:focus-visible,
+.retry:focus-visible {
+  outline: 3px solid #0891b2;
+  outline-offset: 2px;
+}
+
+.done,
+.done:hover {
+  background: #0f9d63;
+}
+
+.skeleton .art,
+.skeleton .line {
+  background: linear-gradient(100deg, #eceef1 30%, #f6f7f9 50%, #eceef1 70%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+.line {
+  height: 12px;
+  border-radius: 6px;
+}
+
+.error {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+  padding: 20px;
+  border-radius: 14px;
+  background: #fff4f4;
+  color: #8f1d22;
+  font-size: 14px;
+}
+
+.retry {
+  font: inherit;
+  font-weight: 600;
+  border: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
+  border-radius: 999px;
+  padding: 7px 14px;
+  cursor: pointer;
+}
+
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton .art,
+  .skeleton .line {
+    animation: none;
+  }
+  .card:hover .art {
+    transform: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .root {
+    padding: 18px;
+  }
+  .title {
+    font-size: 26px;
+  }
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 12px;
+  }
+  .art {
+    padding: 10px 12px;
+  }
+  .note {
+    font-size: 13px;
+  }
+  .foot {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .add {
+    flex: 1;
+    padding: 9px 10px;
+    font-size: 13px;
+  }
+}

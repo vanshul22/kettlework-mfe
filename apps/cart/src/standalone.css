@@ -1,0 +1,23 @@
+body {
+  margin: 0;
+  font-family: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  background: #f2f3f5;
+  color: #15171c;
+}
+.standalone-bar {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 10px 20px;
+  background: #0f9d63;
+  color: #fff;
+  font-size: 14px;
+}
+.standalone-bar b {
+  font-weight: 700;
+}
+#root {
+  max-width: 420px;
+  margin: 28px auto;
+  padding: 0 20px;
+}

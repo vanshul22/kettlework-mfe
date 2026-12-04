@@ -1,0 +1,8 @@
+[
+  { "id": "dripper", "name": "Ceramic Dripper", "note": "Slow, even extraction. Fits 1–2 cups.", "price": 38, "art": "dripper", "tint": "#E8F1F4" },
+  { "id": "kettle", "name": "Gooseneck Kettle", "note": "Steel body with a precise, calm pour.", "price": 64, "art": "kettle", "tint": "#F3ECE4" },
+  { "id": "grinder", "name": "Hand Grinder", "note": "Even burrs, 40 clicks of adjustment.", "price": 79, "art": "grinder", "tint": "#ECEFE6" },
+  { "id": "scale", "name": "Brew Scale", "note": "0.1 g resolution with a built-in timer.", "price": 45, "art": "scale", "tint": "#EEEAF3" },
+  { "id": "beans", "name": "Morning Light Beans", "note": "250 g, washed Ethiopian, roasted weekly.", "price": 17, "art": "beans", "tint": "#F4E9E4" },
+  { "id": "mug", "name": "Enamel Mug", "note": "Light, tough, and stays warm for a while.", "price": 18, "art": "mug", "tint": "#E6EEF0" }
+]
